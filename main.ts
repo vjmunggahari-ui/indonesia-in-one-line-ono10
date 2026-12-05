@@ -6,7 +6,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const line: string =
-  "At 3 a.m. in Indonesia I climbed Ijen in the dark, blue fire licking the crater while sulfur burned my throat — book the flight now and stand in that glow yourself.";
+  "At 3 a.m. in Indonesia I climbed Ijen, blue fire licking the crater while sulfur burned my throat — book the flight, come stand in the glow.";
 
 // Self-check: the gate requires 1–280 characters of UTF-8 text, not only whitespace.
 const chars: number = [...line].length;
