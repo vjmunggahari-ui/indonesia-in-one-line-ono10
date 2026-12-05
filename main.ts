@@ -1,12 +1,12 @@
 // Indonesia in One Line — make.fun entry
 // u-rainaaprilia-indonesia-in-one-line-13ce195d
-// Writes ONE original line promoting Indonesia to /output/entry.txt.
+// Writes ONE original line promoting Indonesia to $OUTPUT_DIR/entry.txt.
 // Node 22, zero dependencies, no network, fully deterministic.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const line: string =
-  "At 3 a.m. I climbed Ijen in the dark and watched blue fire burn inside a volcano — no photo does it justice, book the flight and see it yourself.";
+  "At 3 a.m. in Indonesia I climbed Ijen in the dark, blue fire licking the crater while sulfur burned my throat — book the flight now and stand in that glow yourself.";
 
 // Self-check: the gate requires 1–280 characters of UTF-8 text, not only whitespace.
 const chars: number = [...line].length;
@@ -15,6 +15,7 @@ if (chars < 1 || chars > 280 || line.trim().length === 0) {
   process.exit(1);
 }
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line, "utf8");
-console.log(`wrote ${chars} characters to /output/entry.txt`);
+const outDir: string = process.env.OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/entry.txt`, line, "utf8");
+console.log(`wrote ${chars} characters to ${outDir}/entry.txt`);
